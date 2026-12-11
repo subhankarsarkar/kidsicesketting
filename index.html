@@ -1,411 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kids Ice Skating Racing – The Great Little Ice Skating Championship</title>
-<meta name="description" content="A 20-clip story of the Great Little Ice Skating Championship, part of Kids World.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids World</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --track:#2a8fcf;
-    --track-deep:#0e3b63;
-    --curb-red:#1779b8;
-    --curb-white:#ffffff;
-    --podium:#ffc933;
-    --asphalt:#141b2b;
-    --ink:#0e1626;
-    --display:"Bungee","Arial Black",Impact,sans-serif;
-    --body:"Nunito","Trebuchet MS",Verdana,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    font-family:var(--body);color:var(--curb-white);background:var(--track-deep);
-    overflow:hidden;
-  }
-  a{color:inherit}
-  button{font:inherit;color:inherit;cursor:pointer}
-  :focus-visible{outline:3px solid var(--podium);outline-offset:3px}
-
-  /* Red-and-white kerb stripe used as the page's signature edge */
-  .kerb{
-    height:22px;width:100%;flex:none;
-    background:repeating-linear-gradient(90deg,var(--curb-red) 0 36px,var(--curb-white) 36px 72px);
-  }
-
-  .screen{position:fixed;inset:0;display:none;flex-direction:column}
-  .screen.active{display:flex}
-
-  /* ---------- START PAGE ---------- */
-  #start{
-    background:
-      radial-gradient(ellipse 70% 55% at 75% 60%, transparent 62%, rgba(255,255,255,.16) 62.4%, rgba(255,255,255,.16) 63.2%, transparent 63.6%),
-      radial-gradient(ellipse 52% 38% at 75% 60%, transparent 62%, rgba(255,255,255,.12) 62.4%, rgba(255,255,255,.12) 63.2%, transparent 63.6%),
-      radial-gradient(circle at 20% 18%, rgba(255,255,255,.9) 0 1.5px, transparent 2.5px) 0 0/90px 90px,
-      radial-gradient(circle at 70% 62%, rgba(255,255,255,.7) 0 1.5px, transparent 2.5px) 0 0/130px 130px,
-      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(190,235,255,.45), transparent 70%),
-      linear-gradient(180deg,#0b2a4a 0%,#14557f 45%,#1e7fb0 100%);
-    overflow-y:auto;
-  }
-  .topbar{
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
-    padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 14px;
-  }
-  .brand{font-family:var(--display);font-size:1.05rem;text-decoration:none;letter-spacing:.02em}
-  .toplink{
-    text-decoration:none;font-weight:800;padding:8px 16px;border-radius:999px;
-    background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);
-  }
-  .toplink:hover{background:rgba(255,255,255,.3)}
-
-  .hero{
-    flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
-    gap:clamp(20px,4vw,64px);align-items:center;
-    padding:clamp(8px,2vw,24px) clamp(16px,5vw,72px) 36px;
-    max-width:1280px;width:100%;margin:0 auto;
-  }
-  h1{
-    font-family:var(--display);font-weight:400;line-height:1.02;
-    font-size:clamp(2.4rem,6.2vw,5rem);text-shadow:0 4px 0 var(--ink);
-  }
-  .subtitle{
-    margin-top:14px;font-family:var(--display);font-size:clamp(1.05rem,2.3vw,1.7rem);
-    color:var(--podium);text-shadow:0 2px 0 var(--ink);
-  }
-  .blurb{margin-top:18px;max-width:46ch;font-size:1.1rem;line-height:1.55;font-weight:700}
-  .actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .go{
-    font-family:var(--display);font-size:1.3rem;letter-spacing:.02em;
-    background:var(--podium);color:var(--ink);border:0;border-radius:16px;
-    padding:16px 30px;box-shadow:0 6px 0 #b98a00,0 10px 24px rgba(0,0,0,.3);
-    transition:transform .12s, box-shadow .12s;
-  }
-  .go:hover{transform:translateY(2px);box-shadow:0 4px 0 #b98a00,0 8px 20px rgba(0,0,0,.3)}
-  .go:active{transform:translateY(6px);box-shadow:0 0 0 #b98a00}
-  .ghost{
-    text-decoration:none;font-weight:800;padding:14px 22px;border-radius:16px;
-    border:3px solid var(--curb-white);background:transparent;
-  }
-  .ghost:hover{background:rgba(255,255,255,.18)}
-  .facts{margin-top:22px;font-weight:800;opacity:.92}
-
-  .poster{
-    position:relative;border-radius:18px;overflow:hidden;
-    border:8px solid var(--curb-white);box-shadow:0 0 0 6px var(--curb-red),0 24px 50px rgba(0,0,0,.45);
-    background:var(--asphalt);aspect-ratio:16/9;width:100%;
-  }
-  .poster img{width:100%;height:100%;object-fit:cover;display:block}
-  .poster button{
-    position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;
-    display:grid;place-items:center;
-  }
-  .play-badge{
-    width:84px;height:84px;border-radius:50%;background:rgba(255,201,51,.95);
-    display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);
-    transition:transform .15s;
-  }
-  .poster button:hover .play-badge{transform:scale(1.08)}
-  .play-badge::after{
-    content:"";margin-left:8px;border-left:26px solid var(--ink);
-    border-top:16px solid transparent;border-bottom:16px solid transparent;
-  }
-
-  /* ---------- RACE SCREEN ---------- */
-  #race{background:var(--asphalt)}
-  .stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
-  .stage video{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;
-    opacity:0;transition:opacity .35s ease;
-  }
-  .stage video.on{opacity:1;z-index:2}
-  .spinner{
-    position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:5;
-    border:6px solid rgba(255,255,255,.3);border-top-color:var(--podium);border-radius:50%;
-    animation:spin .9s linear infinite;display:none;
-  }
-  .spinner.show{display:block}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .stage-home{position:absolute;top:12px;left:12px;z-index:6;text-decoration:none;font-family:var(--display);font-size:.9rem;padding:8px 14px;border-radius:999px;background:rgba(20,27,43,.7);border:2px solid var(--curb-white)}
-  .stage-home:hover{background:var(--curb-red)}
-  .toast{
-    position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:6;
-    background:var(--curb-red);padding:10px 18px;border-radius:999px;font-weight:800;display:none;
-  }
-  .toast.show{display:block}
-
-  .hud{
-    flex:none;padding:10px clamp(12px,3vw,32px) calc(12px + env(safe-area-inset-bottom,0px));
-    background:var(--asphalt);display:flex;flex-direction:column;gap:10px;
-  }
-  .lap{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
-  .lap button{
-    height:14px;border:0;border-radius:4px;background:rgba(255,255,255,.22);padding:0;
-  }
-  .lap button:hover{background:rgba(255,255,255,.5)}
-  .lap button.done{background:var(--curb-white)}
-  .lap button.now{background:var(--curb-red);box-shadow:0 0 0 2px var(--podium)}
-  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .controls .count{font-family:var(--display);margin-right:auto;font-size:1.05rem}
-  .ctl{
-    background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);
-    border-radius:12px;padding:8px 14px;font-weight:800;min-height:42px;
-  }
-  .ctl:hover{background:rgba(255,255,255,.26)}
-  .ctl.exit{border-color:var(--podium);color:var(--podium)}
-  .ctl.world{text-decoration:none;display:inline-flex;align-items:center;background:var(--curb-red);border-color:var(--curb-white)}
-
-  /* ---------- FINISH SCREEN ---------- */
-  #finish{
-    background:
-      repeating-conic-gradient(rgba(255,255,255,.06) 0 25%, transparent 0 50%) 0 0/72px 72px,
-      linear-gradient(180deg,var(--track) 0%,var(--track-deep) 100%);
-    align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;
-  }
-  #finish h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6vw,4rem);text-shadow:0 4px 0 var(--ink)}
-  #finish p{font-size:1.2rem;font-weight:700;max-width:40ch;line-height:1.5}
-  .podium{display:flex;align-items:flex-end;gap:6px;margin:10px 0}
-  .podium div{
-    background:var(--podium);color:var(--ink);font-family:var(--display);
-    display:grid;place-items:center;width:72px;border-radius:8px 8px 0 0;
-  }
-  .podium .p1{height:110px}.podium .p2{height:78px;background:#e8eef7}.podium .p3{height:58px;background:#f0a468}
-
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr;padding-bottom:28px}
-    .poster{order:-1}
-    .lap button{height:10px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .stage video{transition:none}
-    .spinner{animation-duration:2.4s}
-    .go,.play-badge{transition:none}
-  }
+:root{--bg:#FFF4CF;--ink:#2B2350;--red:#FF5A5F;--mint:#2EC4B6;--sun:#FFC93C;--grape:#7B5CFF;--green:#B8F0A8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;font-size:18px}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 56px}
+header{margin-bottom:12px}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--red);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;flex:none}
+.logo i{border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff;margin-left:6px}
+h1{margin:0;font-size:clamp(34px,7vw,54px);font-weight:600;line-height:1}
+.tag{margin:22px 0 0;font-size:20px;opacity:.85;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px;margin-top:38px}
+.card{display:block;text-decoration:none;color:inherit;outline:none}
+.tile{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:24px;border:3px solid var(--ink);background:var(--c);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;font-size:76px;line-height:1;transition:transform .15s,box-shadow .15s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero{display:block;width:100%;border-radius:28px;border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card h2{margin:18px 4px 2px;font-size:26px;font-weight:600}
+.card p{margin:0 4px;opacity:.8}
+.card:hover .tile,.card:focus-visible .tile{transform:translateY(-4px);box-shadow:0 11px 0 var(--ink)}
+.card:focus-visible h2{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
 </style>
 </head>
 <body>
-
-<!-- ============ START PAGE ============ -->
-<section id="start" class="screen active" aria-label="Start page">
-  <header class="topbar">
-    <a class="brand" id="brandLink" href="#">Kids World</a>
-    <a class="toplink" id="worldLink" href="#">Back to Kids World</a>
+<div class="wrap">
+  <header>
+    <img class="hero" src="thumbs/kidsworld.png" alt="Kids World: read, play, create, learn, explore">
+    <h1 class="sr-only">Kids World</h1>
+    <p class="tag">Pick a world to explore.</p>
   </header>
-  <div class="kerb" aria-hidden="true"></div>
 
-  <main class="hero">
-    <div>
-      <h1>Kids Ice Skating Racing</h1>
-      <p class="subtitle">The Great Little Ice Skating Championship</p>
-      <p class="blurb">Little skaters, sparkling ice and one big championship. Follow every glide, spin and sprint from the starting line to the medal stand, one clip after another.</p>
-      <div class="actions">
-        <button class="go" id="startBtn" type="button">Start the Show</button>
-        <a class="ghost" id="worldLink2" href="#">Kids World</a>
-      </div>
-      <p class="facts">20 clips. They play one after another, on their own.</p>
-    </div>
-
-    <div class="poster">
-      <img src="thumbnail/1.png" alt="Little skaters gliding on the ice at the Great Little Ice Skating Championship" onerror="this.style.display='none'">
-      <button type="button" id="posterBtn" aria-label="Start the show"><span class="play-badge"></span></button>
-    </div>
-  </main>
-  <div class="kerb" aria-hidden="true"></div>
-</section>
-
-<!-- ============ RACE SCREEN ============ -->
-<section id="race" class="screen" aria-label="The race">
-  <div class="stage" id="stage">
-    <video id="vA" playsinline preload="auto"></video>
-    <video id="vB" playsinline preload="auto"></video>
-    <div class="spinner" id="spinner" role="status" aria-label="Loading next clip"></div>
-    <a class="stage-home" id="worldLink5" href="#">Kids World</a>
-    <div class="toast" id="toast"></div>
-  </div>
-  <div class="kerb" aria-hidden="true"></div>
-  <div class="hud">
-    <div class="lap" id="lap" role="group" aria-label="Clip progress"></div>
-    <div class="controls">
-      <span class="count" id="count">Clip 1 of 20</span>
-      <button class="ctl" id="prevBtn" type="button" aria-label="Previous clip">Previous</button>
-      <button class="ctl" id="playBtn" type="button">Pause</button>
-      <button class="ctl" id="nextBtn" type="button" aria-label="Next clip">Next</button>
-      <button class="ctl" id="muteBtn" type="button">Mute</button>
-      <button class="ctl" id="fsBtn" type="button">Full screen</button>
-      <button class="ctl exit" id="exitBtn" type="button">Start page</button>
-      <a class="ctl world" id="worldLink4" href="#">Kids World</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FINISH SCREEN ============ -->
-<section id="finish" class="screen" aria-label="Finish">
-  <h2>Across the Finish Line!</h2>
-  <div class="podium" aria-hidden="true">
-    <div class="p2">2</div><div class="p1">1</div><div class="p3">3</div>
-  </div>
-  <p>That was the Great Little Ice Skating Championship. Thank you for watching.</p>
-  <div class="actions" style="justify-content:center">
-    <button class="go" id="replayBtn" type="button">Watch again</button>
-    <a class="ghost" id="worldLink3" href="#">Back to Kids World</a>
-  </div>
-</section>
-
-<script>
-(function(){
-  /* ---- Settings: edit these if your folders or links change ---- */
-  var TOTAL = 20;                       // clips: videos/1.mp4 ... videos/20.mp4
-  var VIDEO_DIR = "videos/";
-  var KIDSWORLD_URL = "https://subhankarsarkar.github.io/kidsworld/";   // the live Kids World app (not the GitHub code page)
-  /* ------------------------------------------------------------- */
-
-  var $ = function(id){return document.getElementById(id)};
-  ["brandLink","worldLink","worldLink2","worldLink3","worldLink4","worldLink5"].forEach(function(id){ $(id).href = KIDSWORLD_URL; });
-
-  var screens = {start:$("start"), race:$("race"), finish:$("finish")};
-  function show(name){
-    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("active", k===name); });
-  }
-
-  var vids = [$("vA"), $("vB")];
-  var front = 0;            // index of the visible <video>
-  var current = 1;          // current clip number (1-based)
-  var paused = false;
-  var ready = {};           // which clip number each video holds
-  var lap = $("lap"), segs = [];
-
-  for (var i=1;i<=TOTAL;i++){
-    var b = document.createElement("button");
-    b.type="button"; b.setAttribute("aria-label","Go to clip "+i);
-    (function(n){ b.addEventListener("click", function(){ playClip(n); }); })(i);
-    lap.appendChild(b); segs.push(b);
-  }
-
-  function src(n){ return VIDEO_DIR + n + ".mp4"; }
-
-  function preload(n){
-    if (n > TOTAL) return;
-    var back = vids[1-front];
-    if (ready[1-front] === n) return;
-    back.src = src(n); back.load();
-    ready[1-front] = n;
-  }
-
-  function updateHud(){
-    $("count").textContent = "Clip " + current + " of " + TOTAL;
-    segs.forEach(function(s,idx){
-      s.classList.toggle("done", idx+1 < current);
-      s.classList.toggle("now", idx+1 === current);
-    });
-  }
-
-  function toast(msg){
-    var t=$("toast"); t.textContent=msg; t.classList.add("show");
-    setTimeout(function(){t.classList.remove("show")},2600);
-  }
-
-  function swapTo(n){
-    // Make the pre-loaded back video the visible one and play it
-    var next = 1-front, v = vids[next], old = vids[front];
-    v.muted = vids[front].muted;
-    var p = v.play();
-    v.classList.add("on");
-    old.classList.remove("on");
-    setTimeout(function(){ old.pause(); }, 400);
-    front = next; current = n;
-    updateHud();
-    if (p && p.catch) p.catch(function(){ /* autoplay blocked: wait for user */ setPlayLabel(true); });
-    preload(n+1);
-  }
-
-  // Jump to any clip (start, prev, next, progress bar click)
-  function playClip(n){
-    if (n < 1) n = 1;
-    if (n > TOTAL){ finish(); return; }
-    var back = 1-front;
-    if (ready[back] !== n){ vids[back].src = src(n); vids[back].load(); ready[back] = n; }
-    $("spinner").classList.add("show");
-    var v = vids[back];
-    var go = function(){
-      v.removeEventListener("canplay", go);
-      $("spinner").classList.remove("show");
-      swapTo(n);
-    };
-    if (v.readyState >= 3) go(); else v.addEventListener("canplay", go);
-    paused = false; setPlayLabel(false);
-  }
-
-  function finish(){
-    vids.forEach(function(v){ v.pause(); });
-    show("finish");
-    if (document.fullscreenElement) document.exitFullscreen();
-  }
-
-  vids.forEach(function(v, idx){
-    v.addEventListener("ended", function(){
-      if (idx !== front) return;
-      if (current < TOTAL) playClip(current+1); else finish();
-    });
-    v.addEventListener("waiting", function(){ if (idx===front) $("spinner").classList.add("show"); });
-    v.addEventListener("playing", function(){ if (idx===front) $("spinner").classList.remove("show"); });
-    v.addEventListener("error", function(){
-      if (ready[idx] == null) return;
-      var bad = ready[idx];
-      toast("Clip " + bad + " could not be loaded. Skipping to the next one.");
-      if (idx === front && bad === current) setTimeout(function(){ playClip(current+1); }, 900);
-    });
-  });
-
-  function setPlayLabel(isPaused){
-    $("playBtn").textContent = isPaused ? "Play" : "Pause";
-  }
-
-  function begin(){
-    show("race");
-    ready = {}; front = 0;
-    vids[0].classList.remove("on"); vids[1].classList.remove("on");
-    // Put the first clip in the "back" slot so playClip swaps it in
-    front = 1;
-    playClip(1);
-  }
-
-  /* Controls */
-  $("startBtn").addEventListener("click", begin);
-  $("posterBtn").addEventListener("click", begin);
-  $("replayBtn").addEventListener("click", begin);
-  $("exitBtn").addEventListener("click", function(){
-    vids.forEach(function(v){ v.pause(); });
-    if (document.fullscreenElement) document.exitFullscreen();
-    show("start");
-  });
-  $("prevBtn").addEventListener("click", function(){ playClip(Math.max(1,current-1)); });
-  $("nextBtn").addEventListener("click", function(){ playClip(current+1); });
-  $("playBtn").addEventListener("click", function(){
-    var v = vids[front];
-    if (v.paused){ v.play(); paused=false; setPlayLabel(false); }
-    else { v.pause(); paused=true; setPlayLabel(true); }
-  });
-  $("muteBtn").addEventListener("click", function(){
-    var m = !vids[front].muted;
-    vids.forEach(function(v){ v.muted = m; });
-    $("muteBtn").textContent = m ? "Unmute" : "Mute";
-  });
-  $("fsBtn").addEventListener("click", function(){
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if ($("stage").requestFullscreen) $("stage").requestFullscreen();
-  });
-
-  document.addEventListener("keydown", function(e){
-    if (!screens.race.classList.contains("active")) return;
-    if (e.code === "Space"){ e.preventDefault(); $("playBtn").click(); }
-    else if (e.key === "ArrowRight") $("nextBtn").click();
-    else if (e.key === "ArrowLeft") $("prevBtn").click();
-    else if (e.key === "m" || e.key === "M") $("muteBtn").click();
-    else if (e.key === "f" || e.key === "F") $("fsBtn").click();
-  });
-})();
-</script>
+  <!-- To change a link, edit the href. Each address is that repository's GitHub Pages site. -->
+  <main class="grid">
+    <a class="card" href="https://subhankarsarkar.github.io/kidsgames/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">🎮<img src="thumbs/1.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Games</h2><p>Fun games to play online</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsbooks/" style="--c:var(--mint)">
+      <div class="tile" aria-hidden="true">📚<img src="thumbs/2.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Books</h2><p>Digital books to read</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsgallery/" style="--c:var(--sun)">
+      <div class="tile" aria-hidden="true">🎬<img src="thumbs/3.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Gallery</h2><p>Story clips in English, Hindi and Bengali</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidstoys/" style="--c:var(--grape)">
+      <div class="tile" aria-hidden="true">🧸<img src="thumbs/4.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Toys</h2><p>Toy videos to watch and search</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsdresses/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/5.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Dresses</h2><p>Outfit videos for every occasion</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidssongs/" style="--c:var(--mint)">
+      <div class="tile" aria-hidden="true">🎵<img src="thumbs/6.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Songs</h2><p>Rhymes and songs in three languages</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidscare/" style="--c:var(--sun)">
+      <div class="tile" aria-hidden="true">👶<img src="thumbs/7.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Care</h2><p>Baby care videos for parents</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsshoes/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/8.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Shoes</h2><p>Shoes videos for every occasion</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidstransport/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/9.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Transport</h2><p>transport videos for every move</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidshealth/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/10.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Health</h2><p>health videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsrooms/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/11.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Rooms</h2><p>rooms videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/storyteller/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/12.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Story Teller</h2><p>story videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/aboltabol/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/13.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Abol Tabol</h2><p>activities videos for every kid</p>
+    </a>
+     <a class="card" href="https://subhankarsarkar.github.io/hazabral/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/14.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Moods</h2><p>moods videos for every kid</p>
+    </a>
+     <a class="card" href="https://subhankarsarkar.github.io/kidsfestival/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/15.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Festival</h2><p>Festive videos for every kid</p>
+    </a>
+     <a class="card" href="https://subhankarsarkar.github.io/kidsmischieves/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/16.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Mischief</h2><p>Mischievous videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsheroes/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/17.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Heroes</h2><p>Heroes videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidslove/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/18.jpg" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Love</h2><p>Loving videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsmusic/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/19.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Music</h2><p>Music videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsdrama/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/20.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Stage Dramas</h2><p>Kids on Stage videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsrymes/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/21.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Rhymes</h2><p>Rhymes videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsdreams/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/22.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Dreams</h2><p>Dreams videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidscircus/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/23.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Circus</h2><p>Circus videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidstimetravel/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/24.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Time Travel</h2><p>Time Machine Adv  videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsjungleadv/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/25.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Jungle Adventure</h2><p>Jungle Adventure  videos for every kid</p>
+    </a>  
+    <a class="card" href="https://subhankarsarkar.github.io/kidssa/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/26.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Space Academy</h2><p>Space Academy videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsoworld/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/27.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Sea World</h2><p>Sea World videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsdworld/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/28.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Dinosaur World</h2><p>Dinosaur World videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsfshows/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/29.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Fashion World</h2><p>Fashion World videos for every kid</p>
+    </a>
+      <a class="card" href="https://subhankarsarkar.github.io/kidsanimalsworld/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/30.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Animal Friends</h2><p>Animal Friends videos for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsgardeners/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/31.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Little Gardeners</h2><p>Gardening videos for every kid</p>
+    </a>
+        <a class="card" href="https://subhankarsarkar.github.io/kidstoyfactory/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/32.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>The Toy Factory</h2><p>Mini show for every kid</p>
+    </a>
+        <a class="card" href="https://subhankarsarkar.github.io/kidsdetectives/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/33.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>The Mystery of the Missing Royal Crown</h2><p>Little Detective story for every kid</p>
+    </a>
+      <a class="card" href="https://subhankarsarkar.github.io/kidssheroes/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/34.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Little SuperHeroes</h2><p>Little Superheroes story for every kid</p>
+    </a>
+     <a class="card" href="https://subhankarsarkar.github.io/kidschef/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/35.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Little Chefs</h2><p>Little Chefs story for every kid</p>
+    </a>
+     <a class="card" href="https://subhankarsarkar.github.io/kidsfunnystories/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/36.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Funny Stories</h2><p>Funny stories for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidscarsracing/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/37.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Car Racing</h2><p>The Car Champ Story for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidshorserace/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/38.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Horse Racing</h2><p>The Horse Racing Story for every kid</p>
+    </a>
+    <a class="card" href="https://subhankarsarkar.github.io/kidsicesketting/" style="--c:var(--red)">
+      <div class="tile" aria-hidden="true">👗<img src="thumbs/39.png" alt="" loading="lazy" onerror="this.remove()"></div><h2>Kids Ice Skating</h2><p>The Ice Skating Race Story for every kid</p>
+    </a>
+    </main>
+</div>
 </body>
 </html>
